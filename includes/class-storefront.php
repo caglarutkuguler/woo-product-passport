@@ -32,10 +32,10 @@ class Storefront {
 	 * @return void
 	 */
 	public function styles() {
-		wp_register_style( 'megv-pp-product', plugins_url( 'assets/product.css', MEGV_PP_FILE ), array(), asset_version( 'assets/product.css' ) );
+		wp_register_style( 'megv-dpp-product', plugins_url( 'assets/product.css', MEGV_DPP_FILE ), array(), asset_version( 'assets/product.css' ) );
 
 		if ( is_product() ) {
-			wp_enqueue_style( 'megv-pp-product' );
+			wp_enqueue_style( 'megv-dpp-product' );
 		}
 	}
 
@@ -48,7 +48,7 @@ class Storefront {
 	public function tabs( $tabs ) {
 		global $product;
 
-		if ( 'shortcode' !== get_option( 'megv_pp_placement', 'tab' ) && $product instanceof \WC_Product && Data::is_public( $product ) ) {
+		if ( 'shortcode' !== get_option( 'megv_dpp_placement', 'tab' ) && $product instanceof \WC_Product && Data::is_public( $product ) ) {
 			$tabs['megv_passport'] = array(
 				'title'    => __( 'Product passport', 'meg-product-passport' ),
 				'priority' => 25,
@@ -89,7 +89,7 @@ class Storefront {
 			return '';
 		}
 
-		wp_enqueue_style( 'megv-pp-product' );
+		wp_enqueue_style( 'megv-dpp-product' );
 
 		return $this->section( $target );
 	}
@@ -122,7 +122,7 @@ class Storefront {
 		}
 
 		$url  = Data::url( $product );
-		$html = '<div class="megv-pp-section"><div class="megv-pp-section-facts">';
+		$html = '<div class="megv-dpp-section"><div class="megv-dpp-section-facts">';
 
 		if ( $facts ) {
 			$html .= '<dl>';
@@ -132,19 +132,19 @@ class Storefront {
 			$html .= '</dl>';
 		}
 
-		$html .= '<p><a class="megv-pp-open" href="' . esc_url( $url ) . '">' . esc_html__( 'Open the full product passport', 'meg-product-passport' ) . '</a></p>';
+		$html .= '<p><a class="megv-dpp-open" href="' . esc_url( $url ) . '">' . esc_html__( 'Open the full product passport', 'meg-product-passport' ) . '</a></p>';
 
 		$variations = Data::own_variations( $product );
 
 		if ( $variations ) {
-			$html .= '<p class="megv-pp-section-sub">' . esc_html__( 'Passports of the variations', 'meg-product-passport' ) . '</p><ul>';
+			$html .= '<p class="megv-dpp-section-sub">' . esc_html__( 'Passports of the variations', 'meg-product-passport' ) . '</p><ul>';
 			foreach ( $variations as $variation ) {
 				$html .= '<li><a href="' . esc_url( Data::url( $variation ) ) . '">' . esc_html( View::name( $variation ) ) . '</a></li>';
 			}
 			$html .= '</ul>';
 		}
 
-		$html .= '</div><a class="megv-pp-section-qr" href="' . esc_url( $url ) . '" aria-label="' . esc_attr__( 'QR code of the product passport', 'meg-product-passport' ) . '">' . Qr::svg( Qr::encode( $url ), 3 ) . '</a></div>';
+		$html .= '</div><a class="megv-dpp-section-qr" href="' . esc_url( $url ) . '" aria-label="' . esc_attr__( 'QR code of the product passport', 'meg-product-passport' ) . '">' . Qr::svg( Qr::encode( $url ), 3 ) . '</a></div>';
 
 		return $html;
 	}

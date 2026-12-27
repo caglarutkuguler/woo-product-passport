@@ -54,17 +54,17 @@ class Admin {
 			return;
 		}
 
-		wp_enqueue_style( 'megv-pp-admin', plugins_url( 'assets/admin.css', MEGV_PP_FILE ), array(), asset_version( 'assets/admin.css' ) );
+		wp_enqueue_style( 'megv-dpp-admin', plugins_url( 'assets/admin.css', MEGV_DPP_FILE ), array(), asset_version( 'assets/admin.css' ) );
 
 		if ( 'edit-product' === $screen->id || 'product_page_product_importer' === $screen->id ) {
 			return;
 		}
 
 		wp_enqueue_media();
-		wp_enqueue_script( 'megv-pp-admin', plugins_url( 'assets/admin.js', MEGV_PP_FILE ), array( 'jquery' ), asset_version( 'assets/admin.js' ), true );
+		wp_enqueue_script( 'megv-dpp-admin', plugins_url( 'assets/admin.js', MEGV_DPP_FILE ), array( 'jquery' ), asset_version( 'assets/admin.js' ), true );
 		wp_localize_script(
-			'megv-pp-admin',
-			'megvPpAdmin',
+			'megv-dpp-admin',
+			'megvDppAdmin',
 			array(
 				'chooseTitle'  => __( 'Choose a document', 'meg-product-passport' ),
 				'chooseButton' => __( 'Use this file', 'meg-product-passport' ),
@@ -86,9 +86,9 @@ class Admin {
 	 * @return array
 	 */
 	public function tab( $tabs ) {
-		$tabs['megv_pp'] = array(
+		$tabs['megv_dpp'] = array(
 			'label'    => __( 'Product passport', 'meg-product-passport' ),
-			'target'   => 'megv_pp_panel',
+			'target'   => 'megv_dpp_panel',
 			'class'    => array(),
 			'priority' => 75,
 		);
@@ -110,8 +110,8 @@ class Admin {
 			return;
 		}
 
-		echo '<div id="megv_pp_panel" class="panel woocommerce_options_panel hidden">';
-		wp_nonce_field( 'megv_pp_save', 'megv_pp_nonce', false );
+		echo '<div id="megv_dpp_panel" class="panel woocommerce_options_panel hidden">';
+		wp_nonce_field( 'megv_dpp_save', 'megv_dpp_nonce', false );
 
 		woocommerce_wp_checkbox(
 			array(
@@ -137,7 +137,7 @@ class Admin {
 		// What the product would show without values of its own.
 		$probe = clone $product;
 		$probe->update_meta_data( Data::DATA, array() );
-		Form::fields( 'megv_pp', Data::own( $product ), $product->get_id() ? Data::resolve( $probe ) : array() );
+		Form::fields( 'megv_dpp', Data::own( $product ), $product->get_id() ? Data::resolve( $probe ) : array() );
 
 		echo '</div>';
 	}
@@ -205,14 +205,14 @@ class Admin {
 	 * @return void
 	 */
 	public function save_product( $product ) {
-		if ( ! isset( $_POST['megv_pp_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['megv_pp_nonce'] ), 'megv_pp_save' ) || ! current_user_can( 'edit_post', $product->get_id() ) ) {
+		if ( ! isset( $_POST['megv_dpp_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['megv_dpp_nonce'] ), 'megv_dpp_save' ) || ! current_user_can( 'edit_post', $product->get_id() ) ) {
 			return;
 		}
 
 		$product->update_meta_data( Data::PUBLISHED, isset( $_POST[ Data::PUBLISHED ] ) ? 'yes' : 'no' );
 
-		if ( isset( $_POST['megv_pp'] ) && is_array( $_POST['megv_pp'] ) ) {
-			$this->store( $product, wp_unslash( $_POST['megv_pp'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value is checked in Rules::apply().
+		if ( isset( $_POST['megv_dpp'] ) && is_array( $_POST['megv_dpp'] ) ) {
+			$this->store( $product, wp_unslash( $_POST['megv_dpp'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value is checked in Rules::apply().
 		}
 	}
 
@@ -258,15 +258,15 @@ class Admin {
 			return;
 		}
 
-		echo '<details class="form-row form-row-full megv-pp-variation"><summary>' . esc_html__( 'Product passport: values of this variation', 'meg-product-passport' ) . '</summary>';
-		echo '<p class="megv-pp-hint">' . esc_html__( 'Fill in only what differs from the product.', 'meg-product-passport' ) . '</p>';
+		echo '<details class="form-row form-row-full megv-dpp-variation"><summary>' . esc_html__( 'Product passport: values of this variation', 'meg-product-passport' ) . '</summary>';
+		echo '<p class="megv-dpp-hint">' . esc_html__( 'Fill in only what differs from the product.', 'meg-product-passport' ) . '</p>';
 
 		$uid = (string) $product->get_meta( Data::UID, true, 'edit' );
 		if ( $uid && Data::is_published( $product ) ) {
 			echo '<p><a href="' . esc_url( Data::url( $product ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the passport of this variation', 'meg-product-passport' ) . '</a></p>';
 		}
 
-		Form::fields( 'megv_pp_v[' . (int) $loop . ']', Data::own( $product ), array(), self::VARIATION_FIELDS );
+		Form::fields( 'megv_dpp_v[' . (int) $loop . ']', Data::own( $product ), array(), self::VARIATION_FIELDS );
 		echo '</details>';
 	}
 
@@ -279,12 +279,12 @@ class Admin {
 	 */
 	public function save_variation( $variation, $loop ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified by WooCommerce before this hook.
-		if ( ! isset( $_POST['megv_pp_v'][ $loop ] ) || ! is_array( $_POST['megv_pp_v'][ $loop ] ) || ! current_user_can( 'edit_post', $variation->get_parent_id() ) ) {
+		if ( ! isset( $_POST['megv_dpp_v'][ $loop ] ) || ! is_array( $_POST['megv_dpp_v'][ $loop ] ) || ! current_user_can( 'edit_post', $variation->get_parent_id() ) ) {
 			return;
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- as above; every value is checked in Rules::apply().
-		$this->store( $variation, wp_unslash( $_POST['megv_pp_v'][ $loop ] ) );
+		$this->store( $variation, wp_unslash( $_POST['megv_dpp_v'][ $loop ] ) );
 	}
 
 	/**
@@ -296,8 +296,8 @@ class Admin {
 	public function category_fields( $term ) {
 		echo '<tr class="form-field"><th scope="row">' . esc_html__( 'Product passport defaults', 'meg-product-passport' ) . '</th><td>';
 		echo '<p class="description">' . esc_html__( 'Used by the products of this category and its subcategories where they have no value of their own.', 'meg-product-passport' ) . '</p>';
-		wp_nonce_field( 'megv_pp_term', 'megv_pp_term_nonce', false );
-		Form::fields( 'megv_pp', Rules::normalize( get_term_meta( $term->term_id, Data::TERM, true ) ) );
+		wp_nonce_field( 'megv_dpp_term', 'megv_dpp_term_nonce', false );
+		Form::fields( 'megv_dpp', Rules::normalize( get_term_meta( $term->term_id, Data::TERM, true ) ) );
 		echo '</td></tr>';
 	}
 
@@ -308,11 +308,11 @@ class Admin {
 	 * @return void
 	 */
 	public function save_category( $term_id ) {
-		if ( ! isset( $_POST['megv_pp_term_nonce'], $_POST['megv_pp'] ) || ! wp_verify_nonce( sanitize_key( $_POST['megv_pp_term_nonce'] ), 'megv_pp_term' ) || ! current_user_can( 'edit_term', $term_id ) || ! is_array( $_POST['megv_pp'] ) ) {
+		if ( ! isset( $_POST['megv_dpp_term_nonce'], $_POST['megv_dpp'] ) || ! wp_verify_nonce( sanitize_key( $_POST['megv_dpp_term_nonce'] ), 'megv_dpp_term' ) || ! current_user_can( 'edit_term', $term_id ) || ! is_array( $_POST['megv_dpp'] ) ) {
 			return;
 		}
 
-		list( $record, $errors, $materials ) = Rules::apply( wp_unslash( $_POST['megv_pp'] ), get_term_meta( $term_id, Data::TERM, true ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked in Rules::apply().
+		list( $record, $errors, $materials ) = Rules::apply( wp_unslash( $_POST['megv_dpp'] ), get_term_meta( $term_id, Data::TERM, true ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked in Rules::apply().
 
 		if ( Rules::is_empty( $record ) ) {
 			delete_term_meta( $term_id, Data::TERM );
@@ -324,7 +324,7 @@ class Admin {
 		$error = $this->error_text( $errors, $materials, $term && ! is_wp_error( $term ) ? $term->name : '' );
 
 		if ( $error ) {
-			set_transient( 'megv_pp_notice_' . get_current_user_id(), $error, MINUTE_IN_SECONDS );
+			set_transient( 'megv_dpp_notice_' . get_current_user_id(), $error, MINUTE_IN_SECONDS );
 		}
 	}
 
@@ -335,7 +335,7 @@ class Admin {
 	 * @return array
 	 */
 	public function columns( $columns ) {
-		$columns['megv_pp'] = __( 'Passport', 'meg-product-passport' );
+		$columns['megv_dpp'] = __( 'Passport', 'meg-product-passport' );
 
 		return $columns;
 	}
@@ -348,7 +348,7 @@ class Admin {
 	 * @return void
 	 */
 	public function column( $column, $post_id ) {
-		if ( 'megv_pp' !== $column ) {
+		if ( 'megv_dpp' !== $column ) {
 			return;
 		}
 
@@ -373,9 +373,9 @@ class Admin {
 	 * @return array
 	 */
 	public function bulk_actions( $actions ) {
-		$actions['megv_pp_publish']   = __( 'Publish product passport', 'meg-product-passport' );
-		$actions['megv_pp_unpublish'] = __( 'Unpublish product passport', 'meg-product-passport' );
-		$actions['megv_pp_labels']    = __( 'Print passport labels', 'meg-product-passport' );
+		$actions['megv_dpp_publish']   = __( 'Publish product passport', 'meg-product-passport' );
+		$actions['megv_dpp_unpublish'] = __( 'Unpublish product passport', 'meg-product-passport' );
+		$actions['megv_dpp_labels']    = __( 'Print passport labels', 'meg-product-passport' );
 
 		return $actions;
 	}
@@ -389,7 +389,7 @@ class Admin {
 	 * @return string
 	 */
 	public function bulk( $redirect, $action, $ids ) {
-		if ( ! in_array( $action, array( 'megv_pp_publish', 'megv_pp_unpublish', 'megv_pp_labels' ), true ) ) {
+		if ( ! in_array( $action, array( 'megv_dpp_publish', 'megv_dpp_unpublish', 'megv_dpp_labels' ), true ) ) {
 			return $redirect;
 		}
 
@@ -401,12 +401,12 @@ class Admin {
 			}
 		}
 
-		if ( 'megv_pp_labels' === $action ) {
+		if ( 'megv_dpp_labels' === $action ) {
 			if ( ! $allowed ) {
 				return $redirect;
 			}
 			// Sent from here: WordPress removes "action" from the address this filter returns.
-			wp_safe_redirect( add_query_arg( '_wpnonce', wp_create_nonce( 'megv_pp_labels' ), Labels::address( array_slice( $allowed, 0, Labels::MAX ) ) ) );
+			wp_safe_redirect( add_query_arg( '_wpnonce', wp_create_nonce( 'megv_dpp_labels' ), Labels::address( array_slice( $allowed, 0, Labels::MAX ) ) ) );
 			exit;
 		}
 
@@ -417,12 +417,12 @@ class Admin {
 			if ( ! $product ) {
 				continue;
 			}
-			$product->update_meta_data( Data::PUBLISHED, 'megv_pp_publish' === $action ? 'yes' : 'no' );
+			$product->update_meta_data( Data::PUBLISHED, 'megv_dpp_publish' === $action ? 'yes' : 'no' );
 			$product->save();
 			++$done;
 		}
 
-		return add_query_arg( 'megv_pp_done', $done, remove_query_arg( 'megv_pp_done', $redirect ) );
+		return add_query_arg( 'megv_dpp_done', $done, remove_query_arg( 'megv_dpp_done', $redirect ) );
 	}
 
 	/**
@@ -432,16 +432,16 @@ class Admin {
 	 */
 	public function bulk_notice() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- shows a number only.
-		if ( isset( $_GET['megv_pp_done'] ) ) {
-			$done = absint( $_GET['megv_pp_done'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( isset( $_GET['megv_dpp_done'] ) ) {
+			$done = absint( $_GET['megv_dpp_done'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			/* translators: %s: number of products. */
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( 'Product passport updated for %s product.', 'Product passport updated for %s products.', $done, 'meg-product-passport' ), number_format_i18n( $done ) ) ) . '</p></div>';
 		}
 
-		$message = get_transient( 'megv_pp_notice_' . get_current_user_id() );
+		$message = get_transient( 'megv_dpp_notice_' . get_current_user_id() );
 
 		if ( $message ) {
-			delete_transient( 'megv_pp_notice_' . get_current_user_id() );
+			delete_transient( 'megv_dpp_notice_' . get_current_user_id() );
 			echo '<div class="notice notice-error"><p>' . esc_html( $message ) . '</p></div>';
 		}
 	}

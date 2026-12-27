@@ -28,7 +28,7 @@ class Settings {
 		add_filter( 'woocommerce_get_sections_products', array( $this, 'sections' ) );
 		add_filter( 'woocommerce_get_settings_products', array( $this, 'settings' ), 10, 2 );
 		add_filter( 'woocommerce_admin_settings_sanitize_option', array( $this, 'sanitize' ), 10, 3 );
-		add_filter( 'plugin_action_links_' . plugin_basename( MEGV_PP_FILE ), array( $this, 'action_link' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( MEGV_DPP_FILE ), array( $this, 'action_link' ) );
 	}
 
 	/**
@@ -38,7 +38,7 @@ class Settings {
 	 * @return array
 	 */
 	public function sections( $sections ) {
-		$sections['megv_pp'] = __( 'Product passport', 'meg-product-passport' );
+		$sections['megv_dpp'] = __( 'Product passport', 'meg-product-passport' );
 
 		return $sections;
 	}
@@ -51,7 +51,7 @@ class Settings {
 	 * @return array
 	 */
 	public function settings( $settings, $section ) {
-		if ( 'megv_pp' !== $section ) {
+		if ( 'megv_dpp' !== $section ) {
 			return $settings;
 		}
 
@@ -60,11 +60,11 @@ class Settings {
 			array(
 				'title' => __( 'Product passport', 'meg-product-passport' ),
 				'type'  => 'title',
-				'id'    => 'megv_pp_general',
+				'id'    => 'megv_dpp_general',
 			),
 			array(
 				'title'   => __( 'Product page', 'meg-product-passport' ),
-				'id'      => 'megv_pp_placement',
+				'id'      => 'megv_dpp_placement',
 				'type'    => 'select',
 				'default' => 'tab',
 				'options' => array(
@@ -74,20 +74,20 @@ class Settings {
 			),
 			array(
 				'title'   => __( 'Uninstall', 'meg-product-passport' ),
-				'id'      => 'megv_pp_delete_data',
+				'id'      => 'megv_dpp_delete_data',
 				'type'    => 'checkbox',
 				'default' => 'no',
 				'desc'    => __( 'Delete all passport data when the plugin is deleted. Printed QR codes stop working.', 'meg-product-passport' ),
 			),
 			array(
 				'type' => 'sectionend',
-				'id'   => 'megv_pp_general',
+				'id'   => 'megv_dpp_general',
 			),
 			array(
 				'title' => __( 'Shop defaults', 'meg-product-passport' ),
 				'type'  => 'title',
 				'desc'  => __( 'Used where neither the product nor its categories have a value.', 'meg-product-passport' ),
-				'id'    => 'megv_pp_shop',
+				'id'    => 'megv_dpp_shop',
 			),
 		);
 
@@ -110,7 +110,7 @@ class Settings {
 
 		$fields[] = array(
 			'type' => 'sectionend',
-			'id'   => 'megv_pp_shop',
+			'id'   => 'megv_dpp_shop',
 		);
 
 		return $fields;
@@ -125,7 +125,7 @@ class Settings {
 	 * @return mixed
 	 */
 	public function sanitize( $value, $option, $raw ) {
-		if ( ! isset( $option['id'] ) || ! preg_match( '/^megv_pp_defaults\[(\w+)\]$/', $option['id'], $match ) ) {
+		if ( ! isset( $option['id'] ) || ! preg_match( '/^megv_dpp_defaults\[(\w+)\]$/', $option['id'], $match ) ) {
 			return $value;
 		}
 
@@ -149,7 +149,7 @@ class Settings {
 	 * @return array
 	 */
 	public function action_link( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=products&section=megv_pp' ) ) . '">' . esc_html__( 'Settings', 'meg-product-passport' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=products&section=megv_dpp' ) ) . '">' . esc_html__( 'Settings', 'meg-product-passport' ) . '</a>' );
 
 		return $links;
 	}

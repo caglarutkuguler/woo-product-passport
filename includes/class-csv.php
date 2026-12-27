@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Csv {
 
-	const PREFIX = 'megv_pp_';
+	const PREFIX = 'megv_dpp_';
 
 	/**
 	 * How many row numbers the import summary names.
@@ -245,7 +245,7 @@ class Csv {
 	 * @return string
 	 */
 	private function report_key() {
-		return 'megv_pp_csv_' . get_current_user_id();
+		return 'megv_dpp_csv_' . get_current_user_id();
 	}
 
 	/**
@@ -360,6 +360,6 @@ class Csv {
 		}
 
 		// Not a "notice" box, so that no script moves it into a hidden list.
-		printf( '<div class="megv-pp-import%s" role="status"><p>%s</p></div>', $report['skipped'] ? ' is-warning' : '', esc_html( $text ) );
+		printf( '<div class="megv-dpp-import%s" role="status"><p>%s</p></div>', $report['skipped'] ? ' is-warning' : '', esc_html( $text ) );
 	}
 }

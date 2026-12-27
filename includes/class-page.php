@@ -37,9 +37,9 @@ class Page {
 		// "index.php/..." permalinks on servers that pass no PATH_INFO; WordPress does the same for its REST API.
 		add_rewrite_rule( '^' . $wp_rewrite->index . '/product-passport/([a-f0-9]{32})/?$', 'index.php?megv_passport=$matches[1]', 'top' );
 
-		if ( MEGV_PP_VERSION !== get_option( 'megv_pp_rewrite' ) ) {
+		if ( MEGV_DPP_VERSION !== get_option( 'megv_dpp_rewrite' ) ) {
 			flush_rewrite_rules( false );
-			update_option( 'megv_pp_rewrite', MEGV_PP_VERSION );
+			update_option( 'megv_dpp_rewrite', MEGV_DPP_VERSION );
 		}
 	}
 
@@ -189,8 +189,8 @@ class Page {
 		}
 		$markup = View::schema( $markup, $record );
 
-		wp_register_style( 'megv-pp-passport', plugins_url( 'assets/passport.css', MEGV_PP_FILE ), array(), asset_version( 'assets/passport.css' ) );
-		wp_register_script( 'megv-pp-print', plugins_url( 'assets/print.js', MEGV_PP_FILE ), array(), asset_version( 'assets/print.js' ), true );
+		wp_register_style( 'megv-dpp-passport', plugins_url( 'assets/passport.css', MEGV_DPP_FILE ), array(), asset_version( 'assets/passport.css' ) );
+		wp_register_script( 'megv-dpp-print', plugins_url( 'assets/print.js', MEGV_DPP_FILE ), array(), asset_version( 'assets/print.js' ), true );
 
 		header( 'Content-Type: text/html; charset=' . get_bloginfo( 'charset' ) );
 		?><!DOCTYPE html>
@@ -203,34 +203,34 @@ class Page {
 		<?php endif; ?>
 <title><?php echo esc_html( $name . ' – ' . __( 'Product passport', 'meg-product-passport' ) . ' – ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ); ?></title>
 <link rel="canonical" href="<?php echo esc_url( $url ); ?>">
-		<?php wp_print_styles( 'megv-pp-passport' ); ?>
+		<?php wp_print_styles( 'megv-dpp-passport' ); ?>
 <script type="application/ld+json"><?php echo wp_json_encode( $markup, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 </head>
-<body class="megv-pp-doc">
-<main class="megv-pp">
+<body class="megv-dpp-doc">
+<main class="megv-dpp">
 		<?php if ( $preview ) : ?>
-	<p class="megv-pp-preview"><?php esc_html_e( 'Preview. Visitors cannot see this passport yet: publish the product and its passport, and open the shop.', 'meg-product-passport' ); ?></p>
+	<p class="megv-dpp-preview"><?php esc_html_e( 'Preview. Visitors cannot see this passport yet: publish the product and its passport, and open the shop.', 'meg-product-passport' ); ?></p>
 		<?php endif; ?>
-	<header class="megv-pp-head">
+	<header class="megv-dpp-head">
 		<div>
-			<p class="megv-pp-kicker"><?php echo esc_html( __( 'Product passport', 'meg-product-passport' ) . ' · ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ); ?></p>
+			<p class="megv-dpp-kicker"><?php echo esc_html( __( 'Product passport', 'meg-product-passport' ) . ' · ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ); ?></p>
 			<h1><?php echo esc_html( $name ); ?></h1>
-			<p class="megv-pp-actions">
+			<p class="megv-dpp-actions">
 				<?php if ( $main->is_visible() ) : ?>
-				<a class="megv-pp-button" href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php esc_html_e( 'View product', 'meg-product-passport' ); ?></a>
+				<a class="megv-dpp-button" href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php esc_html_e( 'View product', 'meg-product-passport' ); ?></a>
 				<?php endif; ?>
-				<button type="button" class="megv-pp-button" data-megv-print hidden><?php esc_html_e( 'Print', 'meg-product-passport' ); ?></button>
+				<button type="button" class="megv-dpp-button" data-megv-dpp-print hidden><?php esc_html_e( 'Print', 'meg-product-passport' ); ?></button>
 			</p>
 		</div>
 		<?php
 		if ( $image ) {
-			echo wp_get_attachment_image( $image, 'medium', false, array( 'class' => 'megv-pp-image' ) );
+			echo wp_get_attachment_image( $image, 'medium', false, array( 'class' => 'megv-dpp-image' ) );
 		}
 		?>
 	</header>
 
 		<?php if ( $core ) : ?>
-	<dl class="megv-pp-list megv-pp-core">
+	<dl class="megv-dpp-list megv-dpp-core">
 			<?php foreach ( $core as $label => $value ) : ?>
 		<div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $value ); ?></dd></div>
 			<?php endforeach; ?>
@@ -254,16 +254,16 @@ class Page {
 	<section>
 		<h2><?php echo esc_html( $title ); ?></h2>
 			<?php if ( $has_materials ) : ?>
-		<ul class="megv-pp-materials">
+		<ul class="megv-dpp-materials">
 				<?php foreach ( View::material_lines( $record['materials'] ) as $line ) : ?>
 			<li><?php echo esc_html( $line ); ?></li>
 				<?php endforeach; ?>
 		</ul>
 			<?php endif; ?>
 			<?php if ( $filled ) : ?>
-		<dl class="megv-pp-list">
+		<dl class="megv-dpp-list">
 				<?php foreach ( $filled as $key ) : ?>
-			<div class="<?php echo esc_attr( 'textarea' === Rules::FIELDS[ $key ][0] ? 'megv-pp-wide' : '' ); ?>"><dt><?php echo esc_html( $labels[ $key ] ); ?></dt><dd><?php echo View::html( $key, $record[ $key ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in View::html(). ?></dd></div>
+			<div class="<?php echo esc_attr( 'textarea' === Rules::FIELDS[ $key ][0] ? 'megv-dpp-wide' : '' ); ?>"><dt><?php echo esc_html( $labels[ $key ] ); ?></dt><dd><?php echo View::html( $key, $record[ $key ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in View::html(). ?></dd></div>
 				<?php endforeach; ?>
 		</dl>
 			<?php endif; ?>
@@ -276,7 +276,7 @@ class Page {
 			?>
 	<section>
 		<h2><?php esc_html_e( 'Documents', 'meg-product-passport' ); ?></h2>
-		<ul class="megv-pp-documents">
+		<ul class="megv-dpp-documents">
 			<?php foreach ( $documents as $document ) : ?>
 			<li><a href="<?php echo esc_url( $document['url'] ); ?>"><?php echo esc_html( $document['title'] ); ?></a>
 				<?php if ( $document['title'] !== $document['type'] ) : ?>
@@ -292,9 +292,9 @@ class Page {
 		$variations = $product->is_type( 'variable' ) ? Data::own_variations( $product ) : array();
 		if ( $variations ) :
 			?>
-	<section class="megv-pp-noprint">
+	<section class="megv-dpp-noprint">
 		<h2><?php esc_html_e( 'Passports of the variations', 'meg-product-passport' ); ?></h2>
-		<ul class="megv-pp-documents">
+		<ul class="megv-dpp-documents">
 			<?php foreach ( $variations as $variation ) : ?>
 			<li><a href="<?php echo esc_url( Data::url( $variation ) ); ?>"><?php echo esc_html( View::name( $variation ) ); ?></a></li>
 			<?php endforeach; ?>
@@ -302,21 +302,21 @@ class Page {
 	</section>
 		<?php endif; ?>
 
-	<footer class="megv-pp-foot">
-		<div class="megv-pp-qr"><?php echo Qr::svg( Qr::encode( $url ), 3 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- numbers and fixed markup only. ?></div>
+	<footer class="megv-dpp-foot">
+		<div class="megv-dpp-qr"><?php echo Qr::svg( Qr::encode( $url ), 3 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- numbers and fixed markup only. ?></div>
 		<div>
-			<p class="megv-pp-url"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $url ); ?></a></p>
-			<p class="megv-pp-noprint">
-				<a class="megv-pp-button" href="<?php echo esc_url( add_query_arg( 'format', 'svg', $url ) ); ?>"><?php esc_html_e( 'Download QR code (SVG)', 'meg-product-passport' ); ?></a>
+			<p class="megv-dpp-url"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $url ); ?></a></p>
+			<p class="megv-dpp-noprint">
+				<a class="megv-dpp-button" href="<?php echo esc_url( add_query_arg( 'format', 'svg', $url ) ); ?>"><?php esc_html_e( 'Download QR code (SVG)', 'meg-product-passport' ); ?></a>
 				<?php if ( function_exists( 'imagepng' ) ) : ?>
-				<a class="megv-pp-button" href="<?php echo esc_url( add_query_arg( 'format', 'png', $url ) ); ?>"><?php esc_html_e( 'Download QR code (PNG)', 'meg-product-passport' ); ?></a>
+				<a class="megv-dpp-button" href="<?php echo esc_url( add_query_arg( 'format', 'png', $url ) ); ?>"><?php esc_html_e( 'Download QR code (PNG)', 'meg-product-passport' ); ?></a>
 				<?php endif; ?>
 			</p>
-			<p class="megv-pp-note"><?php esc_html_e( 'The information on this page is provided by the shop.', 'meg-product-passport' ); ?></p>
+			<p class="megv-dpp-note"><?php esc_html_e( 'The information on this page is provided by the shop.', 'meg-product-passport' ); ?></p>
 		</div>
 	</footer>
 </main>
-		<?php wp_print_scripts( 'megv-pp-print' ); ?>
+		<?php wp_print_scripts( 'megv-dpp-print' ); ?>
 </body>
 </html>
 		<?php

@@ -14,11 +14,11 @@ defined( 'ABSPATH' ) || exit;
  */
 class Data {
 
-	const DATA      = '_megv_pp_data';
-	const PUBLISHED = '_megv_pp_published';
-	const UID       = '_megv_pp_uid';
-	const TERM      = '_megv_pp_defaults';
-	const OPTION    = 'megv_pp_defaults';
+	const DATA      = '_megv_dpp_data';
+	const PUBLISHED = '_megv_dpp_published';
+	const UID       = '_megv_dpp_uid';
+	const TERM      = '_megv_dpp_defaults';
+	const OPTION    = 'megv_dpp_defaults';
 
 	/**
 	 * The product a passport hangs on: the parent of a variation.
@@ -122,7 +122,7 @@ class Data {
 		 * @param array       $record  Merged record.
 		 * @param \WC_Product $product Product or variation.
 		 */
-		return Rules::normalize( apply_filters( 'megv_pp_record', Rules::merge( $layers ), $product ) );
+		return Rules::normalize( apply_filters( 'megv_dpp_record', Rules::merge( $layers ), $product ) );
 	}
 
 	/**
@@ -229,7 +229,7 @@ class Data {
 		 *
 		 * @param bool $closed Hidden.
 		 */
-		return (bool) apply_filters( 'megv_pp_store_closed', $closed );
+		return (bool) apply_filters( 'megv_dpp_store_closed', $closed );
 	}
 
 	/**

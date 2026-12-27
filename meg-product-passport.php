@@ -22,28 +22,28 @@ namespace Megventure\Woo\ProductPassport;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEGV_PP_VERSION', '1.0.0' );
-define( 'MEGV_PP_FILE', __FILE__ );
-define( 'MEGV_PP_PATH', plugin_dir_path( __FILE__ ) );
+define( 'MEGV_DPP_VERSION', '1.0.0' );
+define( 'MEGV_DPP_FILE', __FILE__ );
+define( 'MEGV_DPP_PATH', plugin_dir_path( __FILE__ ) );
 
-require_once MEGV_PP_PATH . 'includes/class-rules.php';
-require_once MEGV_PP_PATH . 'includes/class-qr.php';
-require_once MEGV_PP_PATH . 'includes/class-data.php';
-require_once MEGV_PP_PATH . 'includes/class-view.php';
-require_once MEGV_PP_PATH . 'includes/class-page.php';
-require_once MEGV_PP_PATH . 'includes/class-storefront.php';
-require_once MEGV_PP_PATH . 'includes/class-settings.php';
-require_once MEGV_PP_PATH . 'includes/class-form.php';
-require_once MEGV_PP_PATH . 'includes/class-admin.php';
-require_once MEGV_PP_PATH . 'includes/class-labels.php';
-require_once MEGV_PP_PATH . 'includes/class-csv.php';
+require_once MEGV_DPP_PATH . 'includes/class-rules.php';
+require_once MEGV_DPP_PATH . 'includes/class-qr.php';
+require_once MEGV_DPP_PATH . 'includes/class-data.php';
+require_once MEGV_DPP_PATH . 'includes/class-view.php';
+require_once MEGV_DPP_PATH . 'includes/class-page.php';
+require_once MEGV_DPP_PATH . 'includes/class-storefront.php';
+require_once MEGV_DPP_PATH . 'includes/class-settings.php';
+require_once MEGV_DPP_PATH . 'includes/class-form.php';
+require_once MEGV_DPP_PATH . 'includes/class-admin.php';
+require_once MEGV_DPP_PATH . 'includes/class-labels.php';
+require_once MEGV_DPP_PATH . 'includes/class-csv.php';
 
 add_action(
 	'before_woocommerce_init',
 	static function () {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
-			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', MEGV_PP_FILE, true );
-			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', MEGV_PP_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', MEGV_DPP_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', MEGV_DPP_FILE, true );
 		}
 	}
 );
@@ -69,14 +69,14 @@ register_activation_hook(
 	__FILE__,
 	static function () {
 		// The passport address needs fresh rewrite rules; they are written on the next request.
-		delete_option( 'megv_pp_rewrite' );
+		delete_option( 'megv_dpp_rewrite' );
 	}
 );
 
 register_deactivation_hook(
 	__FILE__,
 	static function () {
-		delete_option( 'megv_pp_rewrite' );
+		delete_option( 'megv_dpp_rewrite' );
 		delete_option( 'rewrite_rules' ); // Rebuilt by WordPress without the passport rule.
 	}
 );
@@ -89,9 +89,9 @@ register_deactivation_hook(
  * @return string
  */
 function asset_version( $path ) {
-	$file = MEGV_PP_PATH . $path;
+	$file = MEGV_DPP_PATH . $path;
 
-	return file_exists( $file ) ? MEGV_PP_VERSION . '.' . filemtime( $file ) : MEGV_PP_VERSION;
+	return file_exists( $file ) ? MEGV_DPP_VERSION . '.' . filemtime( $file ) : MEGV_DPP_VERSION;
 }
 
 /**
