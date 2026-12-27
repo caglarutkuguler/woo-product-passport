@@ -1,0 +1,4 @@
+*** MEG Product Passport for WooCommerce Changelog ***
+
+2026-12-26 - version 1.0.0
+* New - First release.

@@ -1,0 +1,31 @@
+.megv-pp-form { padding: 0 12px; clear: both; }
+.megv-pp-group { margin: 0 0 12px; min-width: 0; }
+.megv-pp-form .megv-pp-group h4 { font-size: 13px; margin: 0; padding: 8px 0; }
+.woocommerce_options_panel .megv-pp-form p.megv-pp-field, .megv-pp-form p.megv-pp-field { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 8px; padding: 0; }
+.woocommerce_options_panel .megv-pp-form p.megv-pp-field label, .megv-pp-form p.megv-pp-field label { float: none; width: 200px; margin: 0; padding-top: 4px; }
+.woocommerce_options_panel .megv-pp-form .megv-pp-field input, .woocommerce_options_panel .megv-pp-form .megv-pp-field select, .woocommerce_options_panel .megv-pp-form .megv-pp-field textarea, .megv-pp-form .megv-pp-field input, .megv-pp-form .megv-pp-field select, .megv-pp-form .megv-pp-field textarea { float: none; flex: 1 1 220px; width: auto; max-width: 480px; margin: 0; }
+.megv-pp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+.megv-pp-form .megv-pp-row input[type="text"], .megv-pp-form .megv-pp-row select { float: none; width: 220px; max-width: 100%; margin: 0; min-width: 0; }
+.megv-pp-form .megv-pp-row input[type="text"][data-megv-number] { width: 110px; }
+#woocommerce-product-data .megv-pp-form .megv-pp-row input[type="text"], #woocommerce-product-data .megv-pp-form .megv-pp-row select { float: none; width: 220px; margin: 0; }
+#woocommerce-product-data .megv-pp-form .megv-pp-row input[type="text"][data-megv-number] { width: 110px; }
+.megv-pp-file-name { overflow-wrap: anywhere; }
+.woocommerce_options_panel .megv-pp-form p.megv-pp-hint, .megv-pp-hint { color: #646970; margin: 0 0 8px; padding: 0; }
+.megv-pp-form input.megv-pp-invalid { border-color: #b32d2e; }
+.megv-pp-error { flex-basis: 100%; color: #b32d2e; }
+.column-megv_pp { width: 84px; }
+
+.megv-pp-import {
+	box-sizing: border-box;
+	max-width: 700px;
+	margin: 20px auto 0;
+	padding: 0 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #00a32a;
+	overflow-wrap: anywhere;
+}
+
+.megv-pp-import.is-warning {
+	border-left-color: #dba617;
+}

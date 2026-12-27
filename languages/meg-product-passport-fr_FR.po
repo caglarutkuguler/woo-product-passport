@@ -1,0 +1,608 @@
+# Copyright (C) 2026 MEG Venture
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MEG Product Passport for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/meg-product-passport\n"
+"POT-Creation-Date: 2026-12-27T04:06:34+03:00\n"
+"PO-Revision-Date: 2026-12-27 01:18+0300\n"
+"Last-Translator: MEG Venture\n"
+"Language-Team: fr_FR\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: meg-product-passport\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: meg-product-passport.php
+msgid "MEG Product Passport for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: meg-product-passport.php
+msgid ""
+"Structured product information (materials, origin, care, recycling, "
+"documents) with a public passport page, a QR code and printable labels."
+msgstr ""
+"Informations produit structurées (matériaux, origine, entretien, recyclage, "
+"documents) avec une page publique de passeport produit, un QR code et des "
+"étiquettes imprimables."
+
+#. Author of the plugin
+#: meg-product-passport.php
+msgid "MEG Venture"
+msgstr ""
+
+#. Author URI of the plugin
+#: meg-product-passport.php
+msgid "https://megventure.com"
+msgstr ""
+
+#: includes/class-admin.php:69
+msgid "Choose a document"
+msgstr "Choisir un document"
+
+#: includes/class-admin.php:70
+msgid "Use this file"
+msgstr "Utiliser ce fichier"
+
+#: includes/class-admin.php:71
+msgid "This file is already in the list."
+msgstr "Ce fichier figure déjà dans la liste."
+
+#. translators: %s: highest allowed number.
+#: includes/class-admin.php:73
+#, php-format
+msgid "Enter a number from 0 to %s."
+msgstr "Saisissez un nombre entre 0 et %s."
+
+#. translators: %s: highest allowed number.
+#: includes/class-admin.php:75
+#, php-format
+msgid "Enter a whole number from 0 to %s."
+msgstr "Saisissez un nombre entier entre 0 et %s."
+
+#: includes/class-admin.php:76
+msgid "Enter a valid e-mail address."
+msgstr "Saisissez une adresse e-mail valide."
+
+#: includes/class-admin.php:77
+msgid "Enter an address that starts with http:// or https://."
+msgstr "Saisissez une adresse commençant par http:// ou https://."
+
+#: includes/class-admin.php:90 includes/class-page.php:204
+#: includes/class-page.php:216 includes/class-settings.php:41
+#: includes/class-settings.php:61 includes/class-storefront.php:53
+#: includes/class-storefront.php:71
+msgid "Product passport"
+msgstr "Passeport produit"
+
+#: includes/class-admin.php:119
+msgid "Publish passport"
+msgstr "Publier le passeport"
+
+#: includes/class-admin.php:121
+msgid "Shows the passport page to visitors while the product is published."
+msgstr ""
+"Affiche la page du passeport aux visiteurs tant que le produit est publié."
+
+#: includes/class-admin.php:129
+msgid "Passport address"
+msgstr "Adresse du passeport"
+
+#: includes/class-admin.php:130
+msgid "QR code and labels"
+msgstr "QR code et étiquettes"
+
+#: includes/class-admin.php:130
+msgid "Download SVG"
+msgstr "Télécharger le SVG"
+
+#: includes/class-admin.php:131
+msgid "Download PNG"
+msgstr "Télécharger le PNG"
+
+#: includes/class-admin.php:132
+msgid "Print labels"
+msgstr "Imprimer les étiquettes"
+
+#: includes/class-admin.php:135
+msgid ""
+"Empty fields are filled from the defaults of the product category and then "
+"of the shop. SKU, GTIN, brand, weight and dimensions come from the usual "
+"product fields."
+msgstr ""
+"Les champs vides sont complétés par les valeurs par défaut de la catégorie "
+"du produit, puis de la boutique. L'UGS, le GTIN, la marque, le poids et les "
+"dimensions proviennent des champs habituels du produit."
+
+#: includes/class-admin.php:154 includes/class-storefront.php:115
+#: includes/class-view.php:61
+msgid "Materials"
+msgstr "Matériaux"
+
+#. translators: %s: material name.
+#: includes/class-admin.php:162
+#, php-format
+msgid "share of %s"
+msgstr "part de %s"
+
+#. translators: 1: product or category name, 2: list of fields.
+#: includes/class-admin.php:170
+#, php-format
+msgid ""
+"Product passport of \"%1$s\": these values were not valid and were not "
+"saved: %2$s."
+msgstr ""
+"Passeport produit de « %1$s » : ces valeurs n'étaient pas valides et n'ont "
+"pas été enregistrées : %2$s."
+
+#. translators: %s: product name.
+#: includes/class-admin.php:197
+#, php-format
+msgid ""
+"Product passport of \"%s\": the material shares add up to more than 100%%. "
+"They were saved as entered."
+msgstr ""
+"Passeport produit de « %s » : les parts de matériaux totalisent plus de 100 "
+"%%. Elles ont été enregistrées telles que saisies."
+
+#: includes/class-admin.php:261
+msgid "Product passport: values of this variation"
+msgstr "Passeport produit : valeurs de cette variante"
+
+#: includes/class-admin.php:262
+msgid "Fill in only what differs from the product."
+msgstr "Ne saisissez que ce qui diffère du produit."
+
+#: includes/class-admin.php:266
+msgid "Open the passport of this variation"
+msgstr "Ouvrir le passeport de cette variante"
+
+#: includes/class-admin.php:297
+msgid "Product passport defaults"
+msgstr "Valeurs par défaut des passeports produit"
+
+#: includes/class-admin.php:298
+msgid ""
+"Used by the products of this category and its subcategories where they have "
+"no value of their own."
+msgstr ""
+"Utilisé par les produits de cette catégorie et de ses sous-catégories "
+"lorsqu'ils n'ont pas de valeur propre."
+
+#: includes/class-admin.php:338
+msgid "Passport"
+msgstr "Passeport"
+
+#: includes/class-admin.php:363 includes/class-admin.php:365
+msgid "Published"
+msgstr "Publié"
+
+#: includes/class-admin.php:376
+msgid "Publish product passport"
+msgstr "Publier le passeport produit"
+
+#: includes/class-admin.php:377
+msgid "Unpublish product passport"
+msgstr "Dépublier le passeport produit"
+
+#: includes/class-admin.php:378
+msgid "Print passport labels"
+msgstr "Imprimer les étiquettes du passeport"
+
+#. translators: %s: number of products.
+#: includes/class-admin.php:438
+#, php-format
+msgid "Product passport updated for %s product."
+msgid_plural "Product passport updated for %s products."
+msgstr[0] "Passeport produit mis à jour pour %s produit."
+msgstr[1] "Passeports produit mis à jour pour %s produits."
+
+#: includes/class-form.php:54 includes/class-page.php:278
+msgid "Documents"
+msgstr "Documents"
+
+#. translators: %s: value taken from the category or shop defaults.
+#. translators: %s: country name.
+#. translators: %s: list of materials.
+#. translators: %s: list of document titles.
+#: includes/class-form.php:76 includes/class-form.php:85
+#: includes/class-form.php:122 includes/class-form.php:171
+#, php-format
+msgid "Inherited: %s"
+msgstr "Hérité : %s"
+
+#. translators: %s: country name.
+#: includes/class-form.php:85 includes/class-settings.php:105
+msgid "Not set"
+msgstr "Non défini"
+
+#: includes/class-form.php:138
+msgid "Add material"
+msgstr "Ajouter un matériau"
+
+#: includes/class-form.php:150
+msgid "Material"
+msgstr "Matériau"
+
+#: includes/class-form.php:151
+msgid "Share %"
+msgstr "Part %"
+
+#: includes/class-form.php:152
+msgid "Recycled %"
+msgstr "Recyclé %"
+
+#: includes/class-form.php:153 includes/class-form.php:209
+msgid "Remove"
+msgstr "Supprimer"
+
+#: includes/class-form.php:167
+msgid ""
+"Files come from the media library. Anyone who knows the address of a media "
+"file can open it, so add only documents that may be public."
+msgstr ""
+"Les fichiers proviennent de la médiathèque. Toute personne connaissant "
+"l'adresse d'un fichier média peut l'ouvrir ; n'ajoutez donc que des "
+"documents pouvant être publics."
+
+#: includes/class-form.php:187
+msgid "Add document"
+msgstr "Ajouter un document"
+
+#: includes/class-form.php:200
+msgid "Document type"
+msgstr "Type de document"
+
+#: includes/class-form.php:205
+msgid "Title (optional)"
+msgstr "Titre (facultatif)"
+
+#: includes/class-form.php:207
+msgid "No file chosen"
+msgstr "Aucun fichier choisi"
+
+#: includes/class-form.php:208
+msgid "Choose file"
+msgstr "Choisir un fichier"
+
+#: includes/class-labels.php:63
+msgid "You are not allowed to print labels."
+msgstr "Vous n'êtes pas autorisé à imprimer des étiquettes."
+
+#: includes/class-labels.php:69
+msgid "Small"
+msgstr "Petit"
+
+#: includes/class-labels.php:70
+msgid "Medium"
+msgstr "Moyen"
+
+#: includes/class-labels.php:71
+msgid "Large"
+msgstr "Grand"
+
+#: includes/class-labels.php:105
+msgid "Passport labels"
+msgstr "Étiquettes du passeport"
+
+#: includes/class-labels.php:113 includes/class-page.php:222
+msgid "Print"
+msgstr "Imprimer"
+
+#. translators: %s: number of products.
+#: includes/class-labels.php:119
+#, php-format
+msgid "%s product was left out because its passport is not published."
+msgid_plural ""
+"%s products were left out because their passports are not published."
+msgstr[0] "%s produit a été exclu car son passeport n'est pas publié."
+msgstr[1] ""
+"%s produits ont été exclus car leurs passeports ne sont pas publiés."
+
+#: includes/class-labels.php:133 includes/class-page.php:159
+msgid "SKU"
+msgstr "UGS"
+
+#: includes/class-labels.php:136 includes/class-view.php:25
+msgid "Batch or lot"
+msgstr "Lot ou numéro de lot"
+
+#: includes/class-labels.php:138
+msgid "Scan for product information"
+msgstr "Scannez pour consulter les informations produit"
+
+#: includes/class-page.php:110
+msgid "The passport address is too long for a QR code."
+msgstr "L'adresse du passeport est trop longue pour un QR code."
+
+#: includes/class-page.php:160
+msgid "GTIN"
+msgstr "GTIN"
+
+#: includes/class-page.php:161
+msgid "Brand"
+msgstr "Marque"
+
+#: includes/class-page.php:162
+msgid "Weight"
+msgstr "Poids"
+
+#: includes/class-page.php:163
+msgid "Dimensions"
+msgstr "Dimensions"
+
+#: includes/class-page.php:212
+msgid ""
+"Preview. Visitors cannot see this passport yet: publish the product and its "
+"passport, and open the shop."
+msgstr ""
+"Aperçu. Les visiteurs ne peuvent pas encore voir ce passeport : publiez le "
+"produit et son passeport, puis ouvrez la boutique."
+
+#: includes/class-page.php:220
+msgid "View product"
+msgstr "Voir le produit"
+
+#: includes/class-page.php:296 includes/class-storefront.php:140
+msgid "Passports of the variations"
+msgstr "Passeports des variantes"
+
+#: includes/class-page.php:310
+msgid "Download QR code (SVG)"
+msgstr "Télécharger le QR code (SVG)"
+
+#: includes/class-page.php:312
+msgid "Download QR code (PNG)"
+msgstr "Télécharger le QR code (PNG)"
+
+#: includes/class-page.php:315
+msgid "The information on this page is provided by the shop."
+msgstr "Les informations de cette page sont fournies par la boutique."
+
+#: includes/class-settings.php:66
+msgid "Product page"
+msgstr "Page produit"
+
+#: includes/class-settings.php:71
+msgid "Show a \"Product passport\" tab"
+msgstr "Afficher un onglet « Passeport produit »"
+
+#: includes/class-settings.php:72
+msgid "Only where I put the [megv_product_passport] shortcode"
+msgstr "Uniquement là où j'insère le shortcode [megv_product_passport]"
+
+#: includes/class-settings.php:76
+msgid "Uninstall"
+msgstr "Désinstallation"
+
+#: includes/class-settings.php:80
+msgid ""
+"Delete all passport data when the plugin is deleted. Printed QR codes stop "
+"working."
+msgstr ""
+"Supprimer toutes les données des passeports lors de la suppression de "
+"l'extension. Les QR codes imprimés cesseront de fonctionner."
+
+#: includes/class-settings.php:87
+msgid "Shop defaults"
+msgstr "Valeurs par défaut de la boutique"
+
+#: includes/class-settings.php:89
+msgid "Used where neither the product nor its categories have a value."
+msgstr "Utilisé lorsque ni le produit ni ses catégories n'ont de valeur."
+
+#. translators: %s: field name.
+#: includes/class-settings.php:139
+#, php-format
+msgid "%s was not saved: the value is not valid."
+msgstr "%s n'a pas été enregistré : la valeur n'est pas valide."
+
+#: includes/class-settings.php:152
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-storefront.php:135
+msgid "Open the full product passport"
+msgstr "Ouvrir le passeport produit complet"
+
+#: includes/class-storefront.php:147
+msgid "QR code of the product passport"
+msgstr "QR code du passeport produit"
+
+#: includes/class-view.php:24
+msgid "Model or part number"
+msgstr "Numéro de modèle ou de pièce"
+
+#: includes/class-view.php:26
+msgid "Country of origin"
+msgstr "Pays d'origine"
+
+#: includes/class-view.php:27
+msgid "Registry identifier"
+msgstr "Identifiant d'enregistrement"
+
+#: includes/class-view.php:28
+msgid "Manufacturer"
+msgstr "Fabricant"
+
+#: includes/class-view.php:29
+msgid "Manufacturer address"
+msgstr "Adresse du fabricant"
+
+#: includes/class-view.php:30
+msgid "Manufacturer e-mail"
+msgstr "E-mail du fabricant"
+
+#: includes/class-view.php:31
+msgid "Manufacturer website"
+msgstr "Site web du fabricant"
+
+#: includes/class-view.php:32
+msgid "Importer or EU responsible person"
+msgstr "Importateur ou personne responsable dans l'UE"
+
+#: includes/class-view.php:33
+msgid "Importer address"
+msgstr "Adresse de l'importateur"
+
+#: includes/class-view.php:34
+msgid "Importer e-mail"
+msgstr "E-mail de l'importateur"
+
+#: includes/class-view.php:35
+msgid "Recycled content (%)"
+msgstr "Contenu recyclé (%)"
+
+#: includes/class-view.php:36
+msgid "Composition notes"
+msgstr "Remarques sur la composition"
+
+#: includes/class-view.php:37
+msgid "Substances of concern"
+msgstr "Substances préoccupantes"
+
+#: includes/class-view.php:38
+msgid "Care and maintenance"
+msgstr "Entretien et maintenance"
+
+#: includes/class-view.php:39
+msgid "Repair and spare parts"
+msgstr "Réparation et pièces détachées"
+
+#: includes/class-view.php:40
+msgid "Repairability score (0-10)"
+msgstr "Indice de réparabilité (0-10)"
+
+#: includes/class-view.php:41
+msgid "Spare parts available (years)"
+msgstr "Pièces détachées disponibles (années)"
+
+#: includes/class-view.php:42
+msgid "Warranty (months)"
+msgstr "Garantie (mois)"
+
+#: includes/class-view.php:43
+msgid "Disposal instructions"
+msgstr "Instructions de mise au rebut"
+
+#: includes/class-view.php:44
+msgid "Take-back programme"
+msgstr "Programme de reprise"
+
+#: includes/class-view.php:45
+msgid "Carbon footprint (kg CO2e)"
+msgstr "Empreinte carbone (kg CO2e)"
+
+#: includes/class-view.php:46
+msgid "Environmental statement and method"
+msgstr "Déclaration environnementale et méthode"
+
+#: includes/class-view.php:47
+msgid "Certifications"
+msgstr "Certifications"
+
+#: includes/class-view.php:48
+msgid "Safety information"
+msgstr "Informations de sécurité"
+
+#: includes/class-view.php:59
+msgid "Product identity"
+msgstr "Identité du produit"
+
+#: includes/class-view.php:60
+msgid "Manufacturer and importer"
+msgstr "Fabricant et importateur"
+
+#: includes/class-view.php:62
+msgid "Care and repair"
+msgstr "Entretien et réparation"
+
+#: includes/class-view.php:63
+msgid "Recycling and disposal"
+msgstr "Recyclage et mise au rebut"
+
+#: includes/class-view.php:64
+msgid "Environment"
+msgstr "Environnement"
+
+#: includes/class-view.php:65
+msgid "Certifications and safety"
+msgstr "Certifications et sécurité"
+
+#: includes/class-view.php:76
+msgid "Declaration of conformity"
+msgstr "Déclaration de conformité"
+
+#: includes/class-view.php:77
+msgid "User manual"
+msgstr "Mode d'emploi"
+
+#: includes/class-view.php:78
+msgid "Technical data sheet"
+msgstr "Fiche technique"
+
+#: includes/class-view.php:79
+msgid "Certificate"
+msgstr "Certificat"
+
+#: includes/class-view.php:80
+msgid "Test report"
+msgstr "Rapport d'essai"
+
+#: includes/class-view.php:81
+msgid "Other document"
+msgstr "Autre document"
+
+#. translators: 1: material, 2: share of the product in percent.
+#: includes/class-view.php:153
+#, php-format
+msgid "%1$s %2$s%%"
+msgstr "%1$s %2$s %%"
+
+#. translators: 1: material and share, 2: recycled part of this material in
+#. percent.
+#: includes/class-view.php:157
+#, php-format
+msgid "%1$s (%2$s%% of it recycled)"
+msgstr "%1$s (%2$s %% recyclé)"
+
+#: meg-product-passport.php:109
+msgid ""
+"MEG Product Passport for WooCommerce needs WooCommerce to be installed and "
+"active."
+msgstr ""
+"MEG Product Passport for WooCommerce nécessite que WooCommerce soit installé"
+" et actif."
+
+#. translators: 1: rows imported, 2: values skipped; both with their numbers.
+#: includes/class-csv.php:349
+#, php-format
+msgid "Product passport: %1$s, %2$s."
+msgstr "Passeport produit : %1$s, %2$s."
+
+#. translators: %s: number of rows.
+#: includes/class-csv.php:351
+#, php-format
+msgid "%s row imported"
+msgid_plural "%s rows imported"
+msgstr[0] "%s ligne importée"
+msgstr[1] "%s lignes importées"
+
+#. translators: %s: number of values.
+#: includes/class-csv.php:353
+#, php-format
+msgid "%s value skipped"
+msgid_plural "%s values skipped"
+msgstr[0] "%s valeur ignorée"
+msgstr[1] "%s valeurs ignorées"
+
+#. translators: %s: row numbers, separated by commas.
+#: includes/class-csv.php:359
+#, php-format
+msgid "Rows with skipped values (the header is row 1): %s"
+msgstr "Lignes avec des valeurs ignorées (l’en-tête est la ligne 1) : %s"
